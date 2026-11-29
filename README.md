@@ -22,8 +22,8 @@ El detalle y sus criterios de aceptación están en [HISTORIAS_DE_USUARIO.md](HI
 
 | ID | Historia | Tipo | Responsable | Rama |
 |---|---|---|---|---|
-| HU-01 | Aviso de documento ya registrado con otro nombre | Correctivo | Cesar | `feature/HU-01-documento-duplicado` |
-| HU-02 | Placa del vehículo del visitante | Perfectivo | Ángel | `feature/HU-02-placa-vehiculo` |
+| HU-01 | Aviso de documento ya registrado con otro nombre | Correctivo | Dorance | `feature/HU-01-documento-duplicado` |
+| HU-02 | Placa del vehículo del visitante | Perfectivo | Dorance | `feature/HU-02-placa-vehiculo` |
 | HU-03 | Filtro de la auditoría por usuario y fechas | Perfectivo | Cesar | `feature/HU-03-filtro-auditoria` |
 | HU-04 | Anonimizar visitas que superan el plazo de conservación | Preventivo | Ángel | `feature/HU-04-plazo-conservacion` |
 | HU-05 | Aviso de privacidad (Ley 1581) antes de registrar a una persona nueva | Adaptativo | Dorance | `feature/HU-05-aviso-privacidad` |
