@@ -58,6 +58,8 @@ const fmt = iso => iso ? new Date(iso).toLocaleString('es-CO', { day: '2-digit',
 const fechaInput = d => { const x = new Date(d); x.setMinutes(x.getMinutes() - x.getTimezoneOffset()); return x.toISOString().slice(0, 10); };
 const horaInput = iso => { if (!iso) return ''; const x = new Date(iso); x.setMinutes(x.getMinutes() - x.getTimezoneOffset()); return x.toISOString().slice(0, 16); };
 const deInput = v => v ? new Date(v).toISOString() : null;
+// HU-01: compara nombres sin tener en cuenta mayúsculas, tildes ni espacios repetidos.
+const normalizarNombre = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
 function duracion(ms) { const m = Math.max(0, Math.round(ms / 60000)); const h = Math.floor(m / 60); return h ? `${h} h ${m % 60} min` : `${m} min`; }
 function sig(nombre) { db.seq[nombre] = (db.seq[nombre] || 0) + 1; return db.seq[nombre]; }
 function usuario() { return db.usuarios.find(u => u.id === db.sesion) || db.usuarios[0]; }
@@ -710,9 +712,19 @@ FORMULARIOS.ingreso = async form => {
       const nombre = (f.nombre || '').trim(), numDoc = (f.numDoc || '').trim();
       if (!nombre || !numDoc) return aviso('Busque a la persona o escriba su nombre y número de documento.', 'error');
       if (!/^[A-Za-z0-9]{4,15}$/.test(numDoc)) return aviso('El número de documento debe tener entre 4 y 15 letras o números, sin espacios.', 'error');
-      const existe = db.personas.find(p => p.tipoDoc === f.tipoDoc && p.numDoc === numDoc);
-      if (existe) personaId = existe.id;
-      else {
+      // HU-01: el número se compara sin distinguir mayúsculas para no crear duplicados.
+      const existe = db.personas.find(p => p.tipoDoc === f.tipoDoc && p.numDoc.toUpperCase() === numDoc.toUpperCase());
+      if (existe) {
+        // HU-01: si el documento ya existe con otro nombre, se avisa antes de usar el registro.
+        if (normalizarNombre(existe.nombre) !== normalizarNombre(nombre)) {
+          const misma = await confirmar('Documento ya registrado',
+            `El documento ${f.tipoDoc} ${numDoc} ya está registrado a nombre de ${existe.nombre}, no de ${nombre}. ` +
+            'Si es la misma persona, se usará el registro existente. Si no lo es, cancele y verifique el documento.', 'Es la misma persona');
+          if (!misma) return aviso('Registro cancelado: verifique el documento. No se guardó nada.', 'info');
+          auditar('Documento con nombre distinto', `${f.tipoDoc} ${numDoc}: registrado como «${existe.nombre}», digitado como «${nombre}». Se usó el registro existente.`);
+        }
+        personaId = existe.id;
+      } else {
         // HU-05: sin aceptación del aviso no se guardan los datos ni se registra la entrada.
         if (!f.aceptaPrivacidad) return aviso('La persona no aceptó el aviso de privacidad: no se guardan sus datos ni se registra la entrada.', 'error');
         const privacidad = { aceptada: true, fecha: ahora(), version: AVISO_PRIVACIDAD.version };
