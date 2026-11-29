@@ -6,7 +6,7 @@ Formato: **Como** [rol], **quiero** [acción], **para** [beneficio], más sus cr
 | ID | Tipo de mantenimiento | Responsable | Estado |
 |---|---|---|---|
 | HU-01 | Correctivo | Dorance González Duque | Redactada |
-| HU-02 | Perfectivo | Dorance González Duque | Por redactar |
+| HU-02 | Perfectivo | Dorance González Duque | Redactada |
 | HU-03 | Perfectivo | Cesar Augusto Benavides León | Por redactar |
 | HU-04 | Preventivo | Ángel David Salgado Otero | Por redactar |
 | HU-05 | Adaptativo | Dorance González Duque | Redactada |
@@ -30,7 +30,20 @@ Formato: **Como** [rol], **quiero** [acción], **para** [beneficio], más sus cr
 5. Nunca quedan dos personas con el mismo tipo y número de documento, aunque el número se escriba en minúsculas.
 
 ## HU-02 · Placa del vehículo del visitante (perfectivo)
-*Responsable: Dorance. Reemplace este texto por la historia completa y sus criterios.*
+*Responsable: Dorance González Duque*
+
+**Como** vigilante de la portería,
+**quiero** registrar la placa del vehículo con el que entra el visitante y buscar la visita por esa placa,
+**para** saber qué vehículos están dentro del conjunto y registrar su salida más rápido.
+
+**Por qué es mantenimiento perfectivo:** agrega una función nueva que los usuarios necesitan, sin corregir una falla ni responder a un cambio del entorno.
+
+**Criterios de aceptación**
+1. El formulario de ingreso tiene un campo opcional «Placa del vehículo».
+2. La placa se guarda en mayúsculas y sin espacios ni guiones, y solo se aceptan placas colombianas: carro (ABC123) o moto (ABC12 o ABC12D). Si el formato no es válido, no se guarda y se muestra un mensaje.
+3. La placa aparece en Visitas activas, en el Historial y en el Reporte, también en la descarga a Excel.
+4. Se puede buscar una visita por placa para registrar la salida y en el Historial.
+5. Si no se escribe placa, el registro funciona igual que antes, incluso sin conexión.
 
 ## HU-03 · Filtro de la auditoría por usuario y fechas (perfectivo)
 *Responsable: Cesar. Reemplace este texto por la historia completa y sus criterios.*
