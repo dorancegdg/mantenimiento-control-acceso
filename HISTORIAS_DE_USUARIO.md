@@ -9,7 +9,7 @@ Formato: **Como** [rol], **quiero** [acción], **para** [beneficio], más sus cr
 | HU-02 | Perfectivo | Ángel David Salgado Otero | Por redactar |
 | HU-03 | Perfectivo | Cesar Augusto Benavides León | Por redactar |
 | HU-04 | Preventivo | Ángel David Salgado Otero | Por redactar |
-| HU-05 | Adaptativo | Dorance González Duque | Por redactar |
+| HU-05 | Adaptativo | Dorance González Duque | Redactada |
 
 ---
 
@@ -26,4 +26,17 @@ Formato: **Como** [rol], **quiero** [acción], **para** [beneficio], más sus cr
 *Responsable: Ángel. Reemplace este texto por la historia completa y sus criterios.*
 
 ## HU-05 · Aviso de privacidad antes de registrar a una persona nueva (adaptativo)
-*Responsable: Dorance. Reemplace este texto por la historia completa y sus criterios.*
+*Responsable: Dorance González Duque*
+
+**Como** vigilante de la portería,
+**quiero** mostrar el aviso de privacidad y registrar que la persona nueva lo aceptó antes de guardar sus datos,
+**para** cumplir la Ley 1581 de 2012, que exige la autorización del titular para tratar sus datos personales.
+
+**Por qué es mantenimiento adaptativo:** el sistema se ajusta a un requisito de su entorno (una norma legal), sin cambiar su función principal.
+
+**Criterios de aceptación**
+1. Al registrar una persona nueva aparece el aviso de privacidad con la finalidad del tratamiento de los datos.
+2. Si la persona no acepta el aviso, el sistema no guarda sus datos ni registra la entrada, y muestra un mensaje claro.
+3. Si acepta, el sistema guarda la fecha y la hora de la aceptación y la versión del aviso junto con la persona.
+4. Las personas que ya estaban registradas no tienen que aceptar de nuevo.
+5. La aceptación queda registrada en la auditoría.
