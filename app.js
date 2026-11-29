@@ -7,6 +7,14 @@
 
 const CLAVE = 'sca_prototipo_v1';
 
+// HU-05: aviso de privacidad que debe aceptar toda persona nueva (Ley 1581 de 2012).
+const AVISO_PRIVACIDAD = {
+  version: '1.0',
+  texto: 'Sus datos (nombre y documento) se usan solo para controlar el acceso al conjunto. ' +
+    'Se conservan durante el plazo que define la administración y no se comparten con terceros. ' +
+    'Puede conocerlos, actualizarlos, rectificarlos o pedir que se supriman ante la administración (Ley 1581 de 2012).'
+};
+
 const ROLES = { vigilancia: 'Vigilancia', administracion: 'Administración', soporte: 'Soporte técnico' };
 const TIPOS = { residente: 'Residente', visitante: 'Visitante', domiciliario: 'Domiciliario', contratista: 'Contratista', servicio: 'Personal de servicio' };
 const ESTADOS = { pendiente: 'Pendiente', rechazada: 'Rechazada', dentro: 'Dentro', cerrada: 'Cerrada' };
@@ -334,6 +342,11 @@ VISTAS.porteria = () => {
               <label>Tipo de documento <select name="tipoDoc"><option>CC</option><option>CE</option><option>TI</option><option>PAS</option></select></label>
               <label>Número <input name="numDoc" inputmode="numeric"></label>
             </div>
+            <div class="aviso-privacidad" id="aviso-privacidad">
+              <b>Aviso de privacidad (versión ${AVISO_PRIVACIDAD.version})</b>
+              <p>${esc(AVISO_PRIVACIDAD.texto)}</p>
+            </div>
+            <label class="check"><input type="checkbox" name="aceptaPrivacidad" id="f-privacidad"> La persona leyó y aceptó el aviso de privacidad</label>
           </fieldset>
           <label>Residente anfitrión <select name="residenteId" id="f-anfitrion"><option value="">Seleccione…</option>${residentesOpts()}</select></label>
           <div id="info-preaut"></div>
@@ -700,9 +713,13 @@ FORMULARIOS.ingreso = async form => {
       const existe = db.personas.find(p => p.tipoDoc === f.tipoDoc && p.numDoc === numDoc);
       if (existe) personaId = existe.id;
       else {
-        const p = { id: 'P' + sig('persona'), nombre, tipoDoc: f.tipoDoc, numDoc, tipo: f.tipo };
+        // HU-05: sin aceptación del aviso no se guardan los datos ni se registra la entrada.
+        if (!f.aceptaPrivacidad) return aviso('La persona no aceptó el aviso de privacidad: no se guardan sus datos ni se registra la entrada.', 'error');
+        const privacidad = { aceptada: true, fecha: ahora(), version: AVISO_PRIVACIDAD.version };
+        const p = { id: 'P' + sig('persona'), nombre, tipoDoc: f.tipoDoc, numDoc, tipo: f.tipo, privacidad };
         db.personas.push(p); personaId = p.id;
         auditar('Persona registrada', `${p.nombre} (${p.tipoDoc} ${p.numDoc}) · ${TIPOS[p.tipo]}`);
+        auditar('Aviso de privacidad aceptado', `${p.nombre} · versión ${privacidad.version} · ${fmt(privacidad.fecha)}`);
       }
     }
     if (!f.residenteId) return aviso('Seleccione al residente anfitrión.', 'error');

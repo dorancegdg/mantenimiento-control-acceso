@@ -84,6 +84,8 @@ td:first-child { white-space: nowrap; }
 .resultados button { display: block; width: 100%; text-align: left; margin-bottom: 4px; }
 .resultados .seleccion button { display: inline-block; width: auto; margin: 0; }
 .seleccion { background: var(--ok-fondo); color: var(--ok); padding: 8px 10px; border-radius: 6px; margin-bottom: 10px; display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.aviso-privacidad { background: var(--fondo); border: 1px solid var(--borde); border-radius: 6px; padding: 8px 10px; margin-bottom: 10px; font-size: 12px; }
+.aviso-privacidad p { margin: 4px 0 0; }
 .denegado { border-color: var(--error); }
 .denegado h2 { color: var(--error); }
 .filtros { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; }
