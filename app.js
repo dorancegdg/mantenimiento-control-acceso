@@ -140,10 +140,10 @@ function revisarFrecuencia(personaId) {
 }
 
 /* ---------- Visitas ---------- */
-function nuevaVisita({ personaId, residenteId, tipo, aut, entrada = null, origen = 'en_linea', folio = null, horaCaptura = null }) {
+function nuevaVisita({ personaId, residenteId, tipo, aut, entrada = null, origen = 'en_linea', folio = null, horaCaptura = null, placa = null }) {
   const v = {
     id: 'V-' + pad(sig('visita')), personaId, residenteId: residenteId || null, tipo, autorizacion: aut,
-    entrada, salida: null, registradoPor: usuario().nombre, cerradoPor: null,
+    entrada, salida: null, registradoPor: usuario().nombre, cerradoPor: null, placa: placa || null,
     origen, folio, horaCaptura, creado: ahora(), cambios: []
   };
   db.visitas.push(v);
@@ -171,7 +171,7 @@ function sincronizar() {
       res.duplicados++; res.detalle.push({ folio: it.folio, resultado: 'Descartado por duplicado', visita: dup.id, hora: it.horaCaptura });
       continue;
     }
-    const v = nuevaVisita({ personaId: it.personaId, residenteId: it.residenteId, tipo: it.tipoPersona, aut: it.aut, entrada: it.entra ? it.horaCaptura : null, origen: it.origen, folio: it.folio, horaCaptura: it.horaCaptura });
+    const v = nuevaVisita({ personaId: it.personaId, residenteId: it.residenteId, tipo: it.tipoPersona, aut: it.aut, entrada: it.entra ? it.horaCaptura : null, origen: it.origen, folio: it.folio, horaCaptura: it.horaCaptura, placa: it.placa });
     v.registradoPor = it.usuario; v.sincronizado = ahora();
     res.cargados++; res.detalle.push({ folio: it.folio, resultado: 'Cargado', visita: v.id, hora: it.horaCaptura });
     if (it.entra) revisarFrecuencia(it.personaId);
@@ -363,14 +363,15 @@ VISTAS.porteria = () => {
           <label class="check"><input type="checkbox" name="cotejo" id="f-cotejo"> Cotejé el documento físico con los datos declarados</label>
           <p class="nota">El cotejo es visual: el sistema no certifica la autenticidad del documento ni guarda copia.</p>
         </div>
+        <label>Placa del vehículo (opcional) <input name="placa" id="f-placa" maxlength="8" autocapitalize="characters" placeholder="Carro ABC123 · Moto ABC12D"></label>
         <button class="primario" type="submit">Guardar registro</button>
       </form>
     </section>
     <section>
       <div class="tarjeta">
         <h2>Visitas activas (${activas.length})</h2>
-        ${activas.length ? `<div class="tabla-scroll"><table><tr><th>ID</th><th>Persona</th><th>Tipo</th><th>Anfitrión</th><th>Entrada</th><th>Tiempo dentro</th><th></th></tr>
-          ${activas.map(v => `<tr><td>${v.id}</td><td>${esc(nombreP(v.personaId))}</td><td>${TIPOS[v.tipo]}</td><td>${esc(anfitrion(v))}</td>
+        ${activas.length ? `<div class="tabla-scroll"><table><tr><th>ID</th><th>Persona</th><th>Tipo</th><th>Anfitrión</th><th>Placa</th><th>Entrada</th><th>Tiempo dentro</th><th></th></tr>
+          ${activas.map(v => `<tr><td>${v.id}</td><td>${esc(nombreP(v.personaId))}</td><td>${TIPOS[v.tipo]}</td><td>${esc(anfitrion(v))}</td><td>${esc(v.placa || '—')}</td>
             <td>${fmt(v.entrada)}</td><td>${duracion(Date.now() - new Date(v.entrada))}</td>
             <td>${v.salidaPendiente ? `<span class="estado e-pendiente">Salida en cola ${esc(v.salidaPendiente)}</span>` : `<button class="mini" data-accion="salida" data-id="${v.id}">Registrar salida</button>`}</td></tr>`).join('')}
           </table></div>` : '<p class="vacio">No hay visitas abiertas.</p>'}
@@ -449,7 +450,7 @@ function visitasFiltradas(f) {
     if (f.tipo && v.tipo !== f.tipo) return false;
     if (q) {
       const p = persona(v.personaId) || {};
-      if (![v.id, p.nombre, p.numDoc].some(x => String(x || '').toLowerCase().includes(q))) return false;
+      if (![v.id, p.nombre, p.numDoc, v.placa].some(x => String(x || '').toLowerCase().includes(q))) return false;
     }
     return true;
   }).sort((a, b) => new Date(b.entrada || b.creado) - new Date(a.entrada || a.creado));
@@ -470,7 +471,7 @@ VISTAS.historial = () => {
     </form>
     <p class="nota">${lista.length} visita(s) encontradas. Las correcciones nunca borran el historial: guardan el valor anterior, el nuevo, el usuario, la fecha y el motivo.</p>
     <div class="tabla-scroll"><table><tr><th>ID</th><th>Persona</th><th>Tipo</th><th>Anfitrión</th><th>Autorización</th><th>Entrada</th><th>Salida</th><th>Estado</th><th>Origen</th><th></th></tr>
-    ${lista.slice(0, 300).map(v => `<tr><td>${v.id}</td><td>${esc(nombreP(v.personaId))}<br><small>${esc(documentoP(v.personaId))}</small></td><td>${TIPOS[v.tipo]}</td>
+    ${lista.slice(0, 300).map(v => `<tr><td>${v.id}</td><td>${esc(nombreP(v.personaId))}<br><small>${esc(documentoP(v.personaId))}${v.placa ? ' · Placa ' + esc(v.placa) : ''}</small></td><td>${TIPOS[v.tipo]}</td>
       <td>${esc(anfitrion(v))}</td><td><small>${esc(textoAut(v.autorizacion))}</small></td><td>${fmt(v.entrada)}</td><td>${fmt(v.salida)}</td><td>${chipEstado(v)}</td>
       <td><small>${v.origen === 'en_linea' ? 'En línea' : (v.origen === 'papel' ? 'Papel ' : 'Contingencia ') + esc(v.folio || '')}</small></td>
       <td><button class="mini" data-accion="corregir" data-id="${v.id}">Corregir</button>
@@ -519,10 +520,10 @@ VISTAS.reportes = () => {
 };
 function filasReporte(lista) {
   return lista.map(v => [v.id, fmt(v.entrada), fmt(v.salida), nombreP(v.personaId), documentoP(v.personaId), TIPOS[v.tipo], anfitrion(v),
-    AUT[v.autorizacion.estado], v.autorizacion.quien || '—', v.autorizacion.canal || '—', ESTADOS[estadoVisita(v)],
+    v.placa || '—', AUT[v.autorizacion.estado], v.autorizacion.quien || '—', v.autorizacion.canal || '—', ESTADOS[estadoVisita(v)],
     v.origen === 'en_linea' ? 'En línea' : 'Contingencia ' + (v.folio || '')]);
 }
-const COLS_REPORTE = ['ID', 'Entrada', 'Salida', 'Persona', 'Documento', 'Tipo', 'Anfitrión', 'Autorización', 'Autorizó', 'Canal', 'Estado', 'Origen'];
+const COLS_REPORTE = ['ID', 'Entrada', 'Salida', 'Persona', 'Documento', 'Tipo', 'Anfitrión', 'Placa', 'Autorización', 'Autorizó', 'Canal', 'Estado', 'Origen'];
 function tablaReporte(lista) {
   return `<table><tr>${COLS_REPORTE.map(c => `<th>${c}</th>`).join('')}</tr>
     ${filasReporte(lista).map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`;
@@ -700,6 +701,9 @@ FORMULARIOS.ingreso = async form => {
   const f = Object.fromEntries(new FormData(form));
   const cotejo = $('#f-cotejo').checked;
   const ts = ahora();
+  // HU-02: placa opcional, en mayúsculas y sin espacios ni guiones; carro ABC123 o moto ABC12 / ABC12D.
+  const placa = (f.placa || '').toUpperCase().replace(/[\s-]/g, '');
+  if (placa && !/^[A-Z]{3}(\d{3}|\d{2}[A-Z]?)$/.test(placa)) return aviso('La placa no es válida. Use el formato de carro (ABC123) o de moto (ABC12 o ABC12D).', 'error');
   let personaId, residenteId, aut;
   if (f.tipo === 'residente') {
     const r = residente(f.residenteEntra);
@@ -757,12 +761,12 @@ FORMULARIOS.ingreso = async form => {
   if (inicioRegistro) { db.tiemposRegistro.push(Math.max(1, Math.round((Date.now() - inicioRegistro) / 1000))); inicioRegistro = null; }
   if (!db.enLinea) {
     const folio = 'C-' + pad(sig('contingencia'), 4);
-    encolar({ folio, tipo: 'entrada', personaId, residenteId, tipoPersona: f.tipo, aut, entra, horaCaptura: ts, origen: 'contingencia' });
+    encolar({ folio, tipo: 'entrada', personaId, residenteId, tipoPersona: f.tipo, aut, entra, horaCaptura: ts, origen: 'contingencia', placa });
     guardar(); render();
     return aviso(`Sin conexión: registro guardado con el folio ${folio}. Se cargará al volver la conexión.`, 'info');
   }
-  const v = nuevaVisita({ personaId, residenteId, tipo: f.tipo, aut, entrada: entra ? ts : null });
-  auditar(entra ? 'Entrada registrada' : 'Visita registrada sin entrada', `${v.id} · ${nombreP(personaId)} · ${AUT[aut.estado]}`);
+  const v = nuevaVisita({ personaId, residenteId, tipo: f.tipo, aut, entrada: entra ? ts : null, placa });
+  auditar(entra ? 'Entrada registrada' : 'Visita registrada sin entrada', `${v.id} · ${nombreP(personaId)} · ${AUT[aut.estado]}${placa ? ' · placa ' + placa : ''}`);
   if (entra) revisarFrecuencia(personaId);
   guardar(); render();
   if (entra) aviso(`Entrada registrada. Visita ${v.id}.`, 'ok');
@@ -824,7 +828,7 @@ FORMULARIOS['buscar-salida'] = form => {
   if (q.length < 2) return aviso('Escriba al menos 2 letras o números.', 'error');
   const r = db.visitas.filter(v => estadoVisita(v) === 'dentro').filter(v => {
     const p = persona(v.personaId) || {};
-    return [v.id, p.nombre, p.numDoc].some(x => String(x || '').toLowerCase().includes(q));
+    return [v.id, p.nombre, p.numDoc, v.placa].some(x => String(x || '').toLowerCase().includes(q));
   });
   caja.innerHTML = r.length
     ? r.map(v => `<div class="seleccion"><span>${v.id} · ${esc(nombreP(v.personaId))} · entrada ${fmt(v.entrada)}</span><button class="mini" data-accion="salida" data-id="${v.id}">Registrar salida</button></div>`).join('')
