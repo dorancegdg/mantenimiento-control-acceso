@@ -1,0 +1,23 @@
+# Archivos del sistema operativo
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Configuración de editores
+.vscode/
+.idea/
+
+# Variables de entorno y claves: nunca se suben
+.env
+*.env
+
+# Registros y temporales
+*.log
+*.tmp
+
+# Copias de seguridad y reportes descargados del prototipo (pueden tener datos)
+respaldo_control_acceso_*.json
+reporte_accesos_*.csv
+
+# Notas personales de cada integrante
+notas_personales/
