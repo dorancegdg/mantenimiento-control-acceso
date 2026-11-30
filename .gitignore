@@ -20,4 +20,4 @@ respaldo_control_acceso_*.json
 reporte_accesos_*.csv
 
 # Notas personales de cada integrante
-echo "prueba" > prueba.log
+notas_personales/
