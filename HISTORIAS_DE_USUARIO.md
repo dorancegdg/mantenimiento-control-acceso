@@ -8,7 +8,7 @@ Formato: **Como** [rol], **quiero** [acción], **para** [beneficio], más sus cr
 | HU-01 | Correctivo | Dorance González Duque | Redactada |
 | HU-02 | Perfectivo | Dorance González Duque | Redactada |
 | HU-03 | Perfectivo | Cesar Augusto Benavides León | Por redactar |
-| HU-04 | Preventivo | Ángel David Salgado Otero | Por redactar |
+| HU-04 | Preventivo | Ángel David Salgado Otero | Redactada |
 | HU-05 | Adaptativo | Dorance González Duque | Redactada |
 
 ---
@@ -49,7 +49,18 @@ Formato: **Como** [rol], **quiero** [acción], **para** [beneficio], más sus cr
 *Responsable: Cesar. Reemplace este texto por la historia completa y sus criterios.*
 
 ## HU-04 · Anonimizar visitas que superan el plazo de conservación (preventivo)
-*Responsable: Ángel. Reemplace este texto por la historia completa y sus criterios.*
+*Responsable: Ángel David Salgado Otero. 
+**como** administración del conjunto
+**quiero** anonimizar los datos personales de quienes no han vuelto dentro del plazo de conservación
+**para** no guardar datos personales más tiempo del necesario
+
+**Criterios de aceptación**
+1. El botón «Aplicar plazo de conservación» solo aparece para Administración.
+2. Se revisa la última visita según los días configurados.
+3. El nombre cambia a «Anonimizado» y se elimina el documento.
+4. Los registros de residentes no se modifican.
+5. La acción queda registrada en la auditoría.
+
 
 ## HU-05 · Aviso de privacidad antes de registrar a una persona nueva (adaptativo)
 *Responsable: Dorance González Duque*
