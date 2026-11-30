@@ -602,7 +602,10 @@ VISTAS.configuracion = () => `<section class="tarjeta"><h2>Parámetros de las al
     <p class="nota">El plazo de conservación lo define el responsable del tratamiento de datos del conjunto.</p>
     <button class="primario" type="submit">Guardar parámetros</button>
   </form></section>
-  ${usuario().rol === 'administracion' ? `<section class="tarjeta"><h2>Datos de demostración</h2>
+  ${usuario().rol === 'administracion' ? `<section class="tarjeta"><h2>Conservación de datos</h2>
+    <p>Anonimiza a las personas externas cuya última visita supera el plazo de ${db.config.conservacionDias} días.</p>
+    <button class="primario" data-accion="aplicar-conservacion">Aplicar plazo de conservación</button></section>
+    <section class="tarjeta"><h2>Datos de demostración</h2>
     <p>Vuelve a cargar los datos ficticios iniciales. Se pierden los cambios hechos en este navegador.</p>
     <button class="peligro" data-accion="restablecer">Restablecer datos de demostración</button></section>` : ''}`;
 
@@ -967,6 +970,28 @@ FORMULARIOS.config = form => {
   if (!cambios.length) return aviso('No cambió ningún parámetro.', 'info');
   auditar('Configuración modificada', cambios.join('; '));
   guardar(); render(); aviso('Parámetros guardados.', 'ok');
+};
+ACCIONES['aplicar-conservacion'] = async () => {
+  if (!puede(['administracion'])) return denegarAccion('aplicar el plazo de conservación');
+  const limite = Date.now() - db.config.conservacionDias * 864e5;
+  const candidatos = db.personas.filter(p => {
+    if (p.tipo === 'residente' || p.nombre === 'Anonimizado') return false;
+    const visitas = db.visitas.filter(v => v.personaId === p.id && v.entrada);
+    if (!visitas.length || db.visitas.some(v => v.personaId === p.id && estadoVisita(v) === 'dentro')) return false;
+    const ultimaVisita = Math.max(...visitas.map(v => new Date(v.entrada).getTime()));
+    return ultimaVisita < limite;
+  });
+  if (!candidatos.length) return aviso('No hay personas que cumplan el plazo de conservación.', 'info');
+  if (!await confirmar('Aplicar plazo de conservación', `Se anonimizarán ${candidatos.length} persona(s): el nombre cambiará a «Anonimizado» y se eliminará el documento. Los residentes no se modificarán.`, 'Aplicar')) return;
+  candidatos.forEach(p => {
+    p.nombre = 'Anonimizado';
+    p.tipoDoc = '';
+    p.numDoc = '';
+  });
+  auditar('Plazo de conservación aplicado', `${candidatos.length} persona(s) anonimizadas. Plazo: ${db.config.conservacionDias} días.`);
+  guardar();
+  render();
+  aviso(`${candidatos.length} persona(s) anonimizadas.`, 'ok');
 };
 ACCIONES.restablecer = async () => {
   if (!puede(['administracion'])) return denegarAccion('restablecer los datos');
