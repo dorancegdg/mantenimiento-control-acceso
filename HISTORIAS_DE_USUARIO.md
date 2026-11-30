@@ -46,7 +46,20 @@ Formato: **Como** [rol], **quiero** [acción], **para** [beneficio], más sus cr
 5. Si no se escribe placa, el registro funciona igual que antes, incluso sin conexión.
 
 ## HU-03 · Filtro de la auditoría por usuario y fechas (perfectivo)
-*Responsable: Cesar. Reemplace este texto por la historia completa y sus criterios.*
+*Responsable: Cesar Augusto Benavides León*
+
+**Como** administración del conjunto,
+**quiero** filtrar la bitácora de auditoría por usuario y por rango de fechas,
+**para** encontrar rápido qué hizo una persona en un periodo.
+
+**Por qué es mantenimiento perfectivo:** agrega una función nueva que los usuarios necesitan para consultar la auditoría, sin corregir una falla ni responder a un cambio del entorno.
+
+**Criterios de aceptación**
+1. La pantalla Auditoría tiene un filtro «Usuario» con la opción «Todos» y la lista de los usuarios que aparecen en la bitácora. Al elegir uno, solo se muestran los eventos de ese usuario.
+2. La pantalla tiene los campos «Desde» y «Hasta». Solo se muestran los eventos dentro del rango, incluidos los del día «Hasta» completo. Se puede usar un solo campo, y el filtro funciona igual.
+3. Los filtros se pueden combinar entre sí y con «Ver solo accesos denegados». La pantalla indica cuántos eventos cumplen el filtro.
+4. Si la fecha «Hasta» es anterior a «Desde», el sistema muestra un mensaje de error y no aplica el filtro.
+5. El botón «Limpiar filtros» borra el usuario y las fechas y vuelve a mostrar toda la bitácora. Si ningún evento cumple los filtros, se muestra un mensaje en lugar de una tabla vacía.
 
 ## HU-04 · Anonimizar visitas que superan el plazo de conservación (preventivo)
 *Responsable: Ángel. Reemplace este texto por la historia completa y sus criterios.*

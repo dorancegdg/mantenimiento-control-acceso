@@ -48,6 +48,7 @@ let inicioRegistro = null;
 let filtroHistorial = null;
 let filtroReporte = null;
 let soloDenegados = false;
+let filtroAuditoria = { usuario: '', desde: '', hasta: '' };
 
 /* ---------- Utilidades ---------- */
 const $ = s => document.querySelector(s);
@@ -584,14 +585,34 @@ VISTAS.indicadores = () => {
 };
 
 VISTAS.auditoria = () => {
-  const lista = db.auditoria.filter(a => !soloDenegados || a.resultado === 'denegado');
+  // HU-03: filtros por usuario y por rango de fechas (desde / hasta).
+  const f = filtroAuditoria;
+  const usuarios = [...new Set(db.auditoria.map(a => a.usuario))].sort((a, b) => a.localeCompare(b, 'es'));
+  const desde = f.desde ? new Date(f.desde + 'T00:00:00') : null;
+  const hasta = f.hasta ? new Date(f.hasta + 'T23:59:59') : null;
+  const lista = db.auditoria.filter(a => {
+    if (soloDenegados && a.resultado !== 'denegado') return false;
+    if (f.usuario && a.usuario !== f.usuario) return false;
+    const t = new Date(a.fecha);
+    if (desde && t < desde) return false;
+    if (hasta && t > hasta) return false;
+    return true;
+  });
   return `<section class="tarjeta"><h2>Auditoría</h2>
+    <form data-form="filtro-auditoria" class="filtros">
+      <label>Usuario <select name="usuario"><option value="">Todos</option>
+        ${usuarios.map(u => `<option value="${esc(u)}" ${u === f.usuario ? 'selected' : ''}>${esc(u)}</option>`).join('')}</select></label>
+      <label>Desde <input type="date" name="desde" value="${f.desde}"></label>
+      <label>Hasta <input type="date" name="hasta" value="${f.hasta}"></label>
+      <button type="submit">Consultar</button>
+      <button type="button" data-accion="limpiar-auditoria">Limpiar filtros</button>
+    </form>
     <label class="check"><input type="checkbox" data-accion="filtro-denegados" ${soloDenegados ? 'checked' : ''}> Ver solo accesos denegados</label>
     <p class="nota">${lista.length} evento(s). Esta bitácora no se puede editar desde la aplicación.</p>
-    <div class="tabla-scroll"><table><tr><th>#</th><th>Fecha</th><th>Usuario</th><th>Rol</th><th>Acción</th><th>Detalle</th><th>Resultado</th></tr>
+    ${lista.length ? `<div class="tabla-scroll"><table><tr><th>#</th><th>Fecha</th><th>Usuario</th><th>Rol</th><th>Acción</th><th>Detalle</th><th>Resultado</th></tr>
     ${lista.slice(0, 400).map(a => `<tr><td>${a.id}</td><td>${fmt(a.fecha)}</td><td>${esc(a.usuario)}</td><td>${esc(a.rol)}</td><td>${esc(a.accion)}</td><td>${esc(a.detalle)}</td>
       <td>${a.resultado === 'denegado' ? '<span class="estado e-rechazada">Denegado</span>' : '<span class="estado e-cerrada">OK</span>'}</td></tr>`).join('')}
-    </table></div></section>`;
+    </table></div>` : '<p class="vacio">No hay eventos que coincidan con los filtros.</p>'}</section>`;
 };
 
 VISTAS.configuracion = () => `<section class="tarjeta"><h2>Parámetros de las alertas y los datos</h2>
@@ -891,6 +912,13 @@ FORMULARIOS['filtro-reporte'] = form => {
   if (f.hasta < f.desde) return aviso('La fecha final no puede ser anterior a la inicial.', 'error');
   filtroReporte = f; render();
 };
+FORMULARIOS['filtro-auditoria'] = form => {
+  const f = Object.fromEntries(new FormData(form));
+  if (f.desde && f.hasta && f.hasta < f.desde) return aviso('La fecha «hasta» no puede ser anterior a «desde».', 'error');
+  filtroAuditoria = { usuario: f.usuario, desde: f.desde, hasta: f.hasta };
+  render();
+};
+ACCIONES['limpiar-auditoria'] = () => { filtroAuditoria = { usuario: '', desde: '', hasta: '' }; render(); };
 function listaReporte() { filtroReporte = filtroReporte || filtroInicial(); return visitasFiltradas({ ...filtroReporte, texto: '', estado: '' }); }
 ACCIONES.excel = () => {
   const lista = listaReporte();
