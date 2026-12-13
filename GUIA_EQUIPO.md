@@ -49,10 +49,10 @@ git commit -m "HU-01: redacta la historia de usuario y sus criterios"
 ```
 
 ## 6. Implementar la historia en el código
-Abra el proyecto en un editor (por ejemplo, Visual Studio Code) y haga el cambio en `app.js`
+Abra el proyecto en un editor (por ejemplo, Visual Studio Code) y haga el cambio en el archivo de la carpeta `js/` que corresponda (vea la tabla de capas del README)
 (y en `estilos.css` si hace falta). Pistas de dónde empezar:
 
-| Historia | Dónde mirar en `app.js` |
+| Historia | Dónde mirar (antes en `app.js`; hoy en `js/`) |
 |---|---|
 | HU-01 | `FORMULARIOS.ingreso`: donde se busca `existe` por tipo y número de documento. Si el documento existe con otro nombre, avisar antes de guardar. |
 | HU-02 | `VISTAS.porteria` (agregar el campo de placa), `nuevaVisita` (guardarla), `tablaReporte` y `FORMULARIOS['buscar-salida']` (mostrarla y buscar por placa). |
@@ -68,7 +68,7 @@ Haga commits pequeños, con mensajes que digan qué cambió:
 
 ```bash
 git status
-git add app.js
+git add js
 git commit -m "HU-01: avisa cuando el documento ya existe con otro nombre"
 git log --oneline
 ```

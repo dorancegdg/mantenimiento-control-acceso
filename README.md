@@ -41,3 +41,22 @@ Después abre un *pull request* hacia `main`. Los pasos y comandos están en [GU
 El equipo usó un asistente de IA (Claude) como apoyo para preparar el repositorio, la guía y el código base.
 Cada integrante implementa, prueba y sube su propia historia, y revisa lo que el asistente proponga antes de usarlo.
 Los commits hechos con ayuda del asistente lo indican con la línea `Co-Authored-By`.
+
+## Estructura por capas (reingeniería, Actividad 6)
+
+El antiguo `app.js` (1.189 líneas en un solo archivo) se repartió por capas **sin cambiar ninguna línea de código**.
+La copia original quedó en `docs/reingenieria/app_original.js` y el script `docs/reingenieria/reestructurar.py`
+comprueba que la unión de los archivos nuevos es idéntica al original.
+
+| Capa | Archivos en `js/` | Responsabilidad |
+|---|---|---|
+| Configuración | `configuracion/constantes.js` | Constantes del dominio y estado de la sesión |
+| Utilidades | `utilidades/utilidades.js` | Fechas, formato, escape de HTML, identificadores |
+| Datos | `datos/almacenamiento.js`, `datos/semilla.js` | Guardar y leer en el navegador; datos ficticios |
+| Servicios | `servicios/auditoria.js`, `servicios/visitas.js` | Reglas de negocio: auditoría, permisos, alertas, visitas |
+| Vista | `vista/interfaz.js`, `vista/pantallas.js` | Interfaz general y las 11 pantallas |
+| Controladores | `controladores/*.js` (6 archivos) | Botones y formularios por módulo, y eventos |
+| Arranque | `escenarios.js`, `inicio.js` | Escenarios para capturas y punto de entrada |
+
+**Pruebas de regresión:** con un servidor local (`python -m http.server`) abra `pruebas/regresion.html`.
+Deben pasar las 26 pruebas, igual que con la versión original.

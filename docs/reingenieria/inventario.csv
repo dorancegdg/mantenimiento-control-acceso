@@ -1,0 +1,128 @@
+﻿Elemento;Tipo;Sección;Línea inicial;Línea final;Líneas;Presenta (pantalla o HTML);Usa datos;Modifica datos;Depende de
+CLAVE;constante;Encabezado;8;10;3;no;no;no;aviso, persona
+AVISO_PRIVACIDAD;constante;Encabezado;11;16;6;no;no;no;
+ROLES;constante;Encabezado;18;18;1;no;no;no;
+TIPOS;constante;Encabezado;19;19;1;no;no;no;residente
+ESTADOS;constante;Encabezado;20;20;1;no;no;no;
+AUT;constante;Encabezado;21;24;4;no;no;no;residente
+TIPO_ALERTA;constante;Encabezado;25;30;6;no;no;no;
+PANTALLAS;constante;Encabezado;31;43;13;no;no;no;
+db;variable global;Encabezado;45;45;1;no;no;no;
+soloMemoria;variable global;Encabezado;46;46;1;no;no;no;
+inicioRegistro;variable global;Encabezado;47;47;1;no;no;no;
+filtroHistorial;variable global;Encabezado;48;48;1;no;no;no;
+filtroReporte;variable global;Encabezado;49;49;1;no;no;no;
+soloDenegados;variable global;Encabezado;50;50;1;no;no;no;
+filtroAuditoria;variable global;Encabezado;51;51;1;no;no;no;usuario
+esc;función flecha;Utilidades;55;55;1;no;no;no;
+pad;función flecha;Utilidades;56;56;1;no;no;no;
+ahora;función flecha;Utilidades;57;57;1;no;no;no;
+fmt;función flecha;Utilidades;58;58;1;no;no;no;
+fechaInput;función flecha;Utilidades;59;59;1;no;no;no;
+horaInput;función flecha;Utilidades;60;60;1;no;no;no;
+deInput;función flecha;Utilidades;61;62;2;no;no;no;
+normalizarNombre;función flecha;Utilidades;63;63;1;no;no;no;
+duracion;función;Utilidades;64;64;1;no;no;no;
+sig;función;Utilidades;65;65;1;no;sí;sí;db
+usuario;función;Utilidades;66;66;1;no;sí;no;db
+persona;función;Utilidades;67;67;1;no;sí;no;db
+residente;función;Utilidades;68;68;1;no;sí;no;db
+nombreP;función;Utilidades;69;69;1;no;no;no;persona
+documentoP;función;Utilidades;70;70;1;no;no;no;persona
+anfitrion;función;Utilidades;71;71;1;no;no;no;residente
+opciones;función;Utilidades;72;72;1;sí;no;no;esc
+residentesOpts;función;Utilidades;73;73;1;sí;sí;no;db, esc
+externos;función;Utilidades;74;74;1;no;sí;no;db, residente
+puede;función;Utilidades;75;75;1;no;no;no;usuario
+estadoVisita;función;Utilidades;77;82;6;no;no;no;
+chipEstado;función;Utilidades;83;83;1;sí;no;no;ESTADOS, estadoVisita
+textoAut;función;Utilidades;84;90;7;no;no;no;AUT
+cargar;función;Almacenamiento;93;100;8;no;no;sí;CLAVE, db, guardar, semilla
+guardar;función;Almacenamiento;101;106;6;no;no;sí;CLAVE, aviso, db, soloMemoria
+auditar;función;Auditoría y alertas;109;112;4;no;sí;sí;ROLES, ahora, db, sig, usuario
+denegarAccion;función;Auditoría y alertas;113;117;5;no;no;sí;ROLES, auditar, aviso, guardar, puede, usuario
+alerta;función;Auditoría y alertas;118;121;4;no;sí;sí;ahora, db, pad, sig
+revisarPermanencia;función;Auditoría y alertas;122;129;8;no;sí;no;alerta, db, duracion, estadoVisita, nombreP
+preautorizacionVigente;función;Auditoría y alertas;130;134;5;no;sí;no;db
+revisarFrecuencia;función;Auditoría y alertas;135;141;7;no;sí;no;alerta, db, nombreP, preautorizacionVigente
+nuevaVisita;función;Visitas;144;152;9;no;sí;sí;ahora, db, pad, sig, usuario
+encolar;función;Visitas;153;156;4;no;sí;sí;auditar, db, nombreP, usuario
+sincronizar;función;Visitas;157;184;28;no;sí;sí;ahora, auditar, db, nuevaVisita, revisarFrecuencia, usuario
+semilla;función;Datos de demostración (ficticios);187;247;61;no;sí;sí;ahora, db, fechaInput, nuevaVisita, pad, persona, residente, revisarPermanencia, sig, usuario
+aviso;función;Interfaz general;250;258;9;sí;no;no;
+abrirModal;función;Interfaz general;259;273;15;sí;no;no;esc
+pedirTexto;función;Interfaz general;274;277;4;sí;no;no;abrirModal, esc
+confirmar;función;Interfaz general;278;280;3;sí;no;no;abrirModal, esc
+renderCabecera;función;Interfaz general;282;288;7;sí;sí;no;ROLES, db, esc, sincronizar, usuario
+renderMenu;función;Interfaz general;289;297;9;sí;sí;no;PANTALLAS, db, esc, usuario
+render;función;Interfaz general;298;315;18;sí;no;sí;PANTALLAS, ROLES, VISTAS, auditar, esc, guardar, renderCabecera, renderMenu, revisarPermanencia, usuario
+irA;función;Interfaz general;316;316;1;no;no;no;render
+VISTAS;constante;Vistas;319;319;1;no;no;no;
+bannerSinConexion;función;Vistas;321;323;3;sí;sí;no;db
+VISTAS.porteria;vista (pantalla);Vistas;325;397;73;sí;sí;no;AVISO_PRIVACIDAD, TIPOS, VISTAS, anfitrion, aviso, bannerSinConexion, completo, db, documentoP, duracion, esc, estadoVisita, fmt, nombreP, opciones, persona, residente, residentesOpts
+VISTAS.alertas;vista (pantalla);Vistas;399;408;10;sí;sí;no;TIPO_ALERTA, VISTAS, alerta, db, esc, fmt
+VISTAS.contingencia;vista (pantalla);Vistas;410;442;33;sí;sí;no;VISTAS, ahora, anfitrion, bannerSinConexion, db, esc, externos, fmt, horaInput, nombreP, persona, residentesOpts, sincronizar, usuario
+visitasFiltradas;función;Vistas;444;458;15;no;sí;no;db, estadoVisita, persona
+filtroInicial;función;Vistas;459;459;1;no;no;no;fechaInput
+VISTAS.historial;vista (pantalla);Vistas;461;481;21;sí;no;no;ESTADOS, TIPOS, VISTAS, anfitrion, chipEstado, documentoP, esc, filtroHistorial, filtroInicial, fmt, nombreP, opciones, textoAut, usuario, visitasFiltradas
+resumenReporte;función;Vistas;483;487;5;no;no;no;estadoVisita
+contarEnBase;función;Vistas;488;497;10;no;sí;no;db
+VISTAS.reportes;vista (pantalla);Vistas;499;521;23;sí;no;no;ESTADOS, TIPOS, VISTAS, contarEnBase, filtroInicial, filtroReporte, opciones, persona, resumenReporte, tablaReporte, visitasFiltradas
+filasReporte;función;Vistas;522;526;5;no;no;no;AUT, ESTADOS, TIPOS, anfitrion, documentoP, estadoVisita, fmt, nombreP
+COLS_REPORTE;constante;Vistas;527;527;1;no;no;no;
+tablaReporte;función;Vistas;528;531;4;sí;no;no;COLS_REPORTE, esc, filasReporte
+VISTAS.residentes;vista (pantalla);Vistas;533;551;19;sí;sí;no;VISTAS, anfitrion, db, esc, externos, fechaInput, nombreP, residentesOpts
+completo;función;Vistas;553;559;7;no;no;no;persona, residente
+mediana;función;Vistas;560;560;1;no;no;no;
+VISTAS.indicadores;vista (pantalla);Vistas;562;585;24;sí;sí;no;VISTAS, ahora, completo, db, estadoVisita, mediana, persona, residente
+VISTAS.auditoria;vista (pantalla);Vistas;587;616;30;sí;sí;no;VISTAS, db, esc, filtroAuditoria, fmt, puede, soloDenegados, usuario
+VISTAS.configuracion;vista (pantalla);Vistas;618;631;14;sí;sí;no;VISTAS, cargar, db, persona, usuario
+VISTAS.rendimiento;vista (pantalla);Vistas;633;649;17;sí;sí;no;VISTAS, db, fmt
+VISTAS.respaldo;vista (pantalla);Vistas;651;665;15;sí;sí;no;VISTAS, db, esc, fmt, puede, usuario
+ACCIONES;constante;Acciones;668;668;1;no;no;no;
+FORMULARIOS;constante;Acciones;669;669;1;no;no;no;
+ACCIONES.conexion;acción (botón);Acciones;671;683;13;no;sí;sí;ACCIONES, auditar, aviso, db, guardar, render, sincronizar
+ACCIONES.elegir-persona;acción (botón);Acciones;685;694;10;sí;no;no;ACCIONES, esc, mostrarPreautorizacion, persona
+ACCIONES.quitar-persona;acción (botón);Acciones;695;700;6;sí;no;no;ACCIONES, mostrarPreautorizacion, persona
+buscarPersonas;función;Acciones;701;709;9;sí;no;no;TIPOS, esc, externos, persona
+mostrarPreautorizacion;función;Acciones;710;717;8;sí;no;no;anfitrion, esc, preautorizacionVigente, residente
+cambiarTipo;función;Acciones;718;722;5;sí;no;no;residente
+FORMULARIOS.ingreso;formulario;Acciones;724;799;76;sí;sí;sí;AUT, AVISO_PRIVACIDAD, FORMULARIOS, TIPOS, ahora, alerta, auditar, aviso, confirmar, db, encolar, estadoVisita, fmt, guardar, inicioRegistro, nombreP, normalizarNombre, nuevaVisita, pad, pedirTexto, persona, preautorizacionVigente, render, residente, revisarFrecuencia, sig
+exigirEnLinea;función;Acciones;801;805;5;no;sí;no;aviso, db
+ACCIONES.aprobar;acción (botón);Acciones;806;816;11;no;sí;sí;ACCIONES, ahora, auditar, aviso, confirmar, db, exigirEnLinea, guardar, nombreP, render, residente, revisarFrecuencia
+ACCIONES.rechazar;acción (botón);Acciones;817;823;7;no;sí;sí;ACCIONES, ahora, auditar, aviso, db, exigirEnLinea, guardar, nombreP, render, residente
+ACCIONES.excepcion;acción (botón);Acciones;824;835;12;no;sí;sí;ACCIONES, ahora, alerta, auditar, aviso, db, exigirEnLinea, guardar, nombreP, pedirTexto, render, residente, usuario
+ACCIONES.salida;acción (botón);Acciones;836;848;13;no;sí;sí;ACCIONES, ahora, auditar, aviso, db, encolar, guardar, nombreP, pad, render, sig, usuario
+FORMULARIOS.buscar-salida;formulario;Acciones;849;860;12;sí;sí;no;FORMULARIOS, aviso, db, esc, estadoVisita, fmt, nombreP, persona
+ACCIONES.incidencia;acción (botón);Acciones;861;868;8;no;sí;sí;ACCIONES, ahora, auditar, aviso, db, guardar, pad, pedirTexto, render, sig, usuario
+ACCIONES.revisar-alerta;acción (botón);Acciones;869;876;8;sí;sí;sí;ACCIONES, TIPO_ALERTA, abrirModal, alerta, auditar, db, esc, guardar, render, usuario
+ACCIONES.corregir;acción (botón);Acciones;878;905;28;sí;sí;sí;ACCIONES, TIPOS, abrirModal, ahora, auditar, aviso, db, deInput, denegarAccion, fmt, guardar, horaInput, nombreP, opciones, persona, puede, render, residente, residentesOpts, usuario
+ACCIONES.ver-cambios;acción (botón);Acciones;906;910;5;sí;sí;no;ACCIONES, abrirModal, db, esc, fmt, usuario
+FORMULARIOS.filtro-historial;formulario;Acciones;912;912;1;no;no;no;FORMULARIOS, filtroHistorial, render
+FORMULARIOS.filtro-reporte;formulario;Acciones;913;917;5;no;no;no;FORMULARIOS, aviso, filtroReporte, puede, render
+FORMULARIOS.filtro-auditoria;formulario;Acciones;918;923;6;no;no;no;FORMULARIOS, aviso, filtroAuditoria, puede, render, usuario
+ACCIONES.limpiar-auditoria;acción (botón);Acciones;924;924;1;no;no;no;ACCIONES, filtroAuditoria, render, usuario
+listaReporte;función;Acciones;925;925;1;no;no;no;filtroInicial, filtroReporte, visitasFiltradas
+ACCIONES.excel;acción (botón);Acciones;926;936;11;sí;no;sí;ACCIONES, COLS_REPORTE, auditar, aviso, filasReporte, filtroReporte, guardar, listaReporte
+ACCIONES.pdf;acción (botón);Acciones;937;947;11;sí;no;sí;ACCIONES, TIPOS, ahora, auditar, esc, filtroReporte, fmt, guardar, listaReporte, resumenReporte, tablaReporte, usuario
+ACCIONES.imprimir-formato;acción (botón);Acciones;948;957;10;sí;no;sí;ACCIONES, auditar, guardar, pad, persona
+FORMULARIOS.papel;formulario;Acciones;958;968;11;no;sí;sí;FORMULARIOS, aviso, db, deInput, encolar, guardar, persona, render, residente
+ACCIONES.sincronizar;acción (botón);Acciones;969;969;1;no;no;sí;ACCIONES, aviso, guardar, render, sincronizar
+FORMULARIOS.preaut;formulario;Acciones;971;979;9;no;sí;sí;FORMULARIOS, auditar, aviso, db, denegarAccion, guardar, nombreP, pad, puede, render, residente, sig, usuario
+ACCIONES.revocar;acción (botón);Acciones;980;987;8;no;sí;sí;ACCIONES, auditar, confirmar, db, denegarAccion, guardar, nombreP, puede, render
+FORMULARIOS.config;formulario;Acciones;989;1001;13;no;sí;sí;FORMULARIOS, auditar, aviso, db, denegarAccion, guardar, puede, render
+ACCIONES.aplicar-conservacion;acción (botón);Acciones;1002;1023;22;no;sí;sí;ACCIONES, auditar, aviso, confirmar, db, denegarAccion, estadoVisita, guardar, persona, puede, render, residente
+ACCIONES.restablecer;acción (botón);Acciones;1024;1030;7;no;no;sí;ACCIONES, aviso, confirmar, db, denegarAccion, filtroHistorial, filtroReporte, guardar, irA, puede, semilla
+ACCIONES.rendimiento;acción (botón);Acciones;1032;1063;32;no;sí;sí;ACCIONES, ahora, auditar, aviso, db, guardar, pad, render
+COLECCIONES;constante;Acciones;1065;1065;1;no;no;no;
+ACCIONES.probar-restauracion;acción (botón);Acciones;1066;1074;9;no;sí;sí;ACCIONES, COLECCIONES, ahora, auditar, aviso, db, guardar, render
+ACCIONES.descargar-respaldo;acción (botón);Acciones;1075;1083;9;sí;sí;sí;ACCIONES, auditar, aviso, db, denegarAccion, fechaInput, guardar, puede
+restaurarArchivo;función;Acciones;1084;1100;17;no;sí;sí;COLECCIONES, auditar, aviso, confirmar, db, denegarAccion, guardar, puede, render
+ACCIONES.filtro-denegados;acción (botón);Acciones;1101;1101;1;no;no;no;ACCIONES, render, soloDenegados
+evento click;manejador de eventos;Eventos;1104;1110;7;sí;no;no;ACCIONES
+evento submit;manejador de eventos;Eventos;1111;1116;6;sí;no;no;FORMULARIOS
+evento input;manejador de eventos;Eventos;1117;1120;4;sí;no;no;buscarPersonas, inicioRegistro
+evento change;manejador de eventos;Eventos;1121;1134;14;sí;sí;sí;PANTALLAS, ROLES, anfitrion, auditar, cambiarTipo, db, guardar, inicioRegistro, irA, mostrarPreautorizacion, restaurarArchivo, usuario
+evento hashchange;manejador de eventos;Eventos;1135;1135;1;no;no;no;render
+prepararEscenario;función;Escenarios para capturas de pantalla (?escenario=...);1138;1167;30;no;sí;sí;ahora, alerta, db, encolar, estadoVisita, fmt, guardar, nombreP, pad, persona, residente, sig, sincronizar, usuario
+iniciar;función;Inicio;1170;1189;20;sí;sí;sí;ACCIONES, CLAVE, cargar, db, mostrarPreautorizacion, persona, prepararEscenario, render

@@ -1,0 +1,372 @@
+{
+ "secciones": [
+  {
+   "seccion": "Encabezado",
+   "elementos": 15,
+   "lineas": 42,
+   "dom": 0,
+   "datos": 0,
+   "mezcla": 0
+  },
+  {
+   "seccion": "Utilidades",
+   "elementos": 23,
+   "lineas": 35,
+   "dom": 3,
+   "datos": 6,
+   "mezcla": 0
+  },
+  {
+   "seccion": "Almacenamiento",
+   "elementos": 2,
+   "lineas": 14,
+   "dom": 0,
+   "datos": 0,
+   "mezcla": 0
+  },
+  {
+   "seccion": "Auditoría y alertas",
+   "elementos": 6,
+   "lineas": 33,
+   "dom": 0,
+   "datos": 5,
+   "mezcla": 0
+  },
+  {
+   "seccion": "Visitas",
+   "elementos": 3,
+   "lineas": 41,
+   "dom": 0,
+   "datos": 3,
+   "mezcla": 0
+  },
+  {
+   "seccion": "Datos de demostración (ficticios)",
+   "elementos": 1,
+   "lineas": 61,
+   "dom": 0,
+   "datos": 1,
+   "mezcla": 0
+  },
+  {
+   "seccion": "Interfaz general",
+   "elementos": 8,
+   "lineas": 66,
+   "dom": 7,
+   "datos": 2,
+   "mezcla": 1
+  },
+  {
+   "seccion": "Vistas",
+   "elementos": 22,
+   "lineas": 332,
+   "dom": 13,
+   "datos": 12,
+   "mezcla": 0
+  },
+  {
+   "seccion": "Acciones",
+   "elementos": 40,
+   "lineas": 424,
+   "dom": 14,
+   "datos": 21,
+   "mezcla": 7
+  },
+  {
+   "seccion": "Eventos",
+   "elementos": 5,
+   "lineas": 32,
+   "dom": 4,
+   "datos": 1,
+   "mezcla": 1
+  },
+  {
+   "seccion": "Escenarios para capturas de pantalla (?escenario=...)",
+   "elementos": 1,
+   "lineas": 30,
+   "dom": 0,
+   "datos": 1,
+   "mezcla": 0
+  },
+  {
+   "seccion": "Inicio",
+   "elementos": 1,
+   "lineas": 20,
+   "dom": 1,
+   "datos": 1,
+   "mezcla": 1
+  }
+ ],
+ "aristas": [
+  {
+   "de": "Acciones",
+   "a": "Utilidades",
+   "veces": 92
+  },
+  {
+   "de": "Vistas",
+   "a": "Utilidades",
+   "veces": 67
+  },
+  {
+   "de": "Acciones",
+   "a": "Interfaz general",
+   "veces": 59
+  },
+  {
+   "de": "Acciones",
+   "a": "Encabezado",
+   "veces": 40
+  },
+  {
+   "de": "Acciones",
+   "a": "Auditoría y alertas",
+   "veces": 35
+  },
+  {
+   "de": "Vistas",
+   "a": "Encabezado",
+   "veces": 26
+  },
+  {
+   "de": "Acciones",
+   "a": "Almacenamiento",
+   "veces": 23
+  },
+  {
+   "de": "Auditoría y alertas",
+   "a": "Utilidades",
+   "veces": 12
+  },
+  {
+   "de": "Interfaz general",
+   "a": "Utilidades",
+   "veces": 9
+  },
+  {
+   "de": "Escenarios para capturas de pantalla (?escenario=...)",
+   "a": "Utilidades",
+   "veces": 9
+  },
+  {
+   "de": "Utilidades",
+   "a": "Encabezado",
+   "veces": 8
+  },
+  {
+   "de": "Visitas",
+   "a": "Utilidades",
+   "veces": 8
+  },
+  {
+   "de": "Auditoría y alertas",
+   "a": "Encabezado",
+   "veces": 7
+  },
+  {
+   "de": "Datos de demostración (ficticios)",
+   "a": "Utilidades",
+   "veces": 7
+  },
+  {
+   "de": "Interfaz general",
+   "a": "Encabezado",
+   "veces": 6
+  },
+  {
+   "de": "Acciones",
+   "a": "Visitas",
+   "veces": 6
+  },
+  {
+   "de": "Acciones",
+   "a": "Vistas",
+   "veces": 6
+  },
+  {
+   "de": "Eventos",
+   "a": "Acciones",
+   "veces": 6
+  },
+  {
+   "de": "Almacenamiento",
+   "a": "Encabezado",
+   "veces": 5
+  },
+  {
+   "de": "Eventos",
+   "a": "Encabezado",
+   "veces": 5
+  },
+  {
+   "de": "Encabezado",
+   "a": "Utilidades",
+   "veces": 4
+  },
+  {
+   "de": "Visitas",
+   "a": "Encabezado",
+   "veces": 3
+  },
+  {
+   "de": "Visitas",
+   "a": "Auditoría y alertas",
+   "veces": 3
+  },
+  {
+   "de": "Interfaz general",
+   "a": "Auditoría y alertas",
+   "veces": 2
+  },
+  {
+   "de": "Eventos",
+   "a": "Utilidades",
+   "veces": 2
+  },
+  {
+   "de": "Eventos",
+   "a": "Interfaz general",
+   "veces": 2
+  },
+  {
+   "de": "Escenarios para capturas de pantalla (?escenario=...)",
+   "a": "Visitas",
+   "veces": 2
+  },
+  {
+   "de": "Inicio",
+   "a": "Acciones",
+   "veces": 2
+  },
+  {
+   "de": "Inicio",
+   "a": "Encabezado",
+   "veces": 2
+  },
+  {
+   "de": "Encabezado",
+   "a": "Interfaz general",
+   "veces": 1
+  },
+  {
+   "de": "Almacenamiento",
+   "a": "Datos de demostración (ficticios)",
+   "veces": 1
+  },
+  {
+   "de": "Almacenamiento",
+   "a": "Interfaz general",
+   "veces": 1
+  },
+  {
+   "de": "Auditoría y alertas",
+   "a": "Interfaz general",
+   "veces": 1
+  },
+  {
+   "de": "Auditoría y alertas",
+   "a": "Almacenamiento",
+   "veces": 1
+  },
+  {
+   "de": "Datos de demostración (ficticios)",
+   "a": "Encabezado",
+   "veces": 1
+  },
+  {
+   "de": "Datos de demostración (ficticios)",
+   "a": "Visitas",
+   "veces": 1
+  },
+  {
+   "de": "Datos de demostración (ficticios)",
+   "a": "Auditoría y alertas",
+   "veces": 1
+  },
+  {
+   "de": "Interfaz general",
+   "a": "Visitas",
+   "veces": 1
+  },
+  {
+   "de": "Interfaz general",
+   "a": "Vistas",
+   "veces": 1
+  },
+  {
+   "de": "Interfaz general",
+   "a": "Almacenamiento",
+   "veces": 1
+  },
+  {
+   "de": "Vistas",
+   "a": "Interfaz general",
+   "veces": 1
+  },
+  {
+   "de": "Vistas",
+   "a": "Auditoría y alertas",
+   "veces": 1
+  },
+  {
+   "de": "Vistas",
+   "a": "Visitas",
+   "veces": 1
+  },
+  {
+   "de": "Vistas",
+   "a": "Almacenamiento",
+   "veces": 1
+  },
+  {
+   "de": "Acciones",
+   "a": "Datos de demostración (ficticios)",
+   "veces": 1
+  },
+  {
+   "de": "Eventos",
+   "a": "Auditoría y alertas",
+   "veces": 1
+  },
+  {
+   "de": "Eventos",
+   "a": "Almacenamiento",
+   "veces": 1
+  },
+  {
+   "de": "Escenarios para capturas de pantalla (?escenario=...)",
+   "a": "Auditoría y alertas",
+   "veces": 1
+  },
+  {
+   "de": "Escenarios para capturas de pantalla (?escenario=...)",
+   "a": "Encabezado",
+   "veces": 1
+  },
+  {
+   "de": "Escenarios para capturas de pantalla (?escenario=...)",
+   "a": "Almacenamiento",
+   "veces": 1
+  },
+  {
+   "de": "Inicio",
+   "a": "Almacenamiento",
+   "veces": 1
+  },
+  {
+   "de": "Inicio",
+   "a": "Utilidades",
+   "veces": 1
+  },
+  {
+   "de": "Inicio",
+   "a": "Escenarios para capturas de pantalla (?escenario=...)",
+   "veces": 1
+  },
+  {
+   "de": "Inicio",
+   "a": "Interfaz general",
+   "veces": 1
+  }
+ ]
+}
