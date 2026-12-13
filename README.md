@@ -58,5 +58,8 @@ comprueba que la unión de los archivos nuevos es idéntica al original.
 | Controladores | `controladores/*.js` (6 archivos) | Botones y formularios por módulo, y eventos |
 | Arranque | `escenarios.js`, `inicio.js` | Escenarios para capturas y punto de entrada |
 
-**Pruebas de regresión:** con un servidor local (`python -m http.server`) abra `pruebas/regresion.html`.
-Deben pasar las 26 pruebas, igual que con la versión original.
+**Pruebas de regresión:** desde la raíz del repositorio ejecute `python pruebas/servidor.py` y abra
+`http://localhost:8000/pruebas/regresion.html`. Deben pasar las 26 pruebas, igual que con la versión original.
+
+> No use `python -m http.server`: solo deja 5 conexiones en espera y, como la página carga 16 archivos a la vez,
+> a veces rechaza uno y una prueba falla al azar. `pruebas/servidor.py` deja 128 en espera.

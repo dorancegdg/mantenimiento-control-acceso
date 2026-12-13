@@ -3,7 +3,7 @@
   Pruebas de regresión del prototipo. Cada prueba abre la aplicación en un marco con datos de demostración nuevos,
   la usa como lo haría una persona (formularios y botones) y revisa el resultado.
   Se ejecutan antes y después de la reingeniería: si el resultado es el mismo, el comportamiento no cambió.
-  Abrir pruebas/regresion.html desde un servidor local (por ejemplo: python -m http.server).
+  Abrir pruebas/regresion.html con el servidor del repositorio: python pruebas/servidor.py
 */
 
 const marco = document.getElementById('app');
