@@ -26,6 +26,22 @@
 <div id="avisos" aria-live="polite"></div>
 <div id="modal" hidden></div>
 <div id="impresion"></div>
-<script src="app.js"></script>
+<!-- Reingeniería: el antiguo app.js quedó repartido por capas. El orden de carga importa. -->
+<script src="js/configuracion/constantes.js"></script>
+<script src="js/utilidades/utilidades.js"></script>
+<script src="js/datos/almacenamiento.js"></script>
+<script src="js/servicios/auditoria.js"></script>
+<script src="js/servicios/visitas.js"></script>
+<script src="js/datos/semilla.js"></script>
+<script src="js/vista/interfaz.js"></script>
+<script src="js/vista/pantallas.js"></script>
+<script src="js/controladores/porteria.js"></script>
+<script src="js/controladores/historial_reportes.js"></script>
+<script src="js/controladores/contingencia.js"></script>
+<script src="js/controladores/administracion.js"></script>
+<script src="js/controladores/soporte.js"></script>
+<script src="js/controladores/eventos.js"></script>
+<script src="js/escenarios.js"></script>
+<script src="js/inicio.js"></script>
 </body>
 </html>

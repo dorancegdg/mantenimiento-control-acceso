@@ -18,6 +18,11 @@ function abrir(consulta = '') {
   });
 }
 const db = w => w.eval('db');
+/** Espera hasta 2 segundos a que aparezca un elemento (evita depender de esperas fijas). */
+async function hasta(w, selector) {
+  for (let i = 0; i < 100; i++) { const el = w.document.querySelector(selector); if (el) return el; await espera(20); }
+  throw new Error('No apareció ' + selector);
+}
 const $ = (w, s) => w.document.querySelector(s);
 
 async function usuario(w, id) {
@@ -33,11 +38,11 @@ async function modal(w, texto) {
 /** Llena y envía el formulario de ingreso de la portería. */
 async function ingreso(w, o) {
   await ir(w, 'porteria');
-  const f = $(w, 'form[data-form="ingreso"]');
+  const f = await hasta(w, 'form[data-form="ingreso"]');
   f.tipo.value = o.tipo || 'visitante'; f.tipo.dispatchEvent(new w.Event('change', { bubbles: true }));
   if (o.buscar) {
-    const b = $(w, '#f-buscar'); b.value = o.buscar; b.dispatchEvent(new w.Event('input', { bubbles: true })); await espera(10);
-    $(w, '[data-accion="elegir-persona"]').click();
+    const b = $(w, '#f-buscar'); b.value = o.buscar; b.dispatchEvent(new w.Event('input', { bubbles: true }));
+    (await hasta(w, '[data-accion="elegir-persona"]')).click();
   } else {
     f.nombre.value = o.nombre || ''; f.numDoc.value = o.numDoc || ''; f.tipoDoc.value = 'CC';
     const priv = $(w, '#f-privacidad'); if (priv) priv.checked = o.acepta !== false;
